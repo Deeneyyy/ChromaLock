@@ -1,0 +1,8 @@
+{
+  "name": "ChromaLock: Color Mixer",
+  "description": "A puzzle game where you solve combination locks by mixing colors (Red, Green, Yellow) to match target secondary and tertiary shades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

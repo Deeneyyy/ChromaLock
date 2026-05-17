@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Fix for "Cannot set property fetch of #<Window> which has only a getter"
+      // This occurs when some libraries try to polyfill fetch in a locked environment.
+      (function() {
+        try {
+          const propertyName = 'fetch';
+          if (typeof window !== 'undefined' && propertyName in window) {
+            const descriptor = Object.getOwnPropertyDescriptor(window, propertyName);
+            if (descriptor && descriptor.configurable === false) {
+              // If it's not configurable, we can't do much with defineProperty.
+              // But we can try to intercept the error if it happens during assignment.
+              return;
+            }
+            
+            const originalFetch = window[propertyName];
+            Object.defineProperty(window, propertyName, {
+              get: function() { return originalFetch; },
+              set: function(v) { 
+                console.warn('Blocking attempt to overwrite read-only fetch property.');
+              },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          // Fail silently to avoid interrupting app load
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
